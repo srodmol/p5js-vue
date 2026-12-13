@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import { useP5 } from '../composable/useP5';
+import { useP5 } from '../composables/useP5';
 import p5 from "p5"
 
 
