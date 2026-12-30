@@ -1,4 +1,12 @@
 <script setup lang="ts">
+/*
+  Tiras de colores que ondulan y se cruzan con el texto "FELIZ AÑO 2027",
+  para celebrar el año nuevo.
+
+  Cómo se interactúa:
+  - Al acercar el ratón, las tiras se apartan.
+  - Al hacer clic, salta confeti con los números de 2027 y una onda sacude las tiras.
+*/
 import p5 from 'p5';
 import { useP5 } from '../composables/useP5';
 import { onMounted } from 'vue';
@@ -48,9 +56,11 @@ const { continens } = useP5((p: p5) => {
 
   const dentroDelLienzo = () => p.mouseX >= 0 && p.mouseX <= p.width && p.mouseY >= 0 && p.mouseY <= p.height
 
+  // Forma de la tira: una línea inclinada que ondula con el seno
   const posicionBase = (tira: Tira, y: number) =>
     tira.x + tira.inclinacion * (y - p.height / 2) + p.sin(y * 0.008 + p.frameCount * 0.012 + tira.fase) * tira.onda
 
+  // Suma a la forma el empuje del ratón y el de las ondas de los clics
   const posicionX = (tira: Tira, y: number) => {
     let x = posicionBase(tira, y) + tira.empuje * p.exp(-((y - tira.centroY) ** 2) / 20000)
 
@@ -64,6 +74,7 @@ const { continens } = useP5((p: p5) => {
     return x + empujeOndas
   }
 
+  // Aparta la tira del ratón poco a poco, con lerp
   const apartar = (tira: Tira) => {
     let objetivo = 0
 
@@ -86,6 +97,7 @@ const { continens } = useP5((p: p5) => {
     p.endShape()
   }
 
+  // Coloca las letras una a una y las gira para que sigan la curva
   const escribirTexto = (tira: Tira) => {
     p.push()
     p.noStroke()
@@ -144,6 +156,7 @@ const { continens } = useP5((p: p5) => {
     p.pop()
   }
 
+  // Crea 70 papeles que salen en todas direcciones; uno de cada cuatro es un número
   const lanzarPapeles = (x: number, y: number) => {
     for (let i = 0; i < 70; i++) {
       const angulo = p.random(p.TWO_PI)
@@ -224,6 +237,7 @@ const { continens } = useP5((p: p5) => {
       }
     }
 
+    // Cada tira tiene debajo una línea negra más ancha que la separa en los cruces
     for (const tira of tiras) {
       apartar(tira)
 
@@ -241,6 +255,7 @@ const { continens } = useP5((p: p5) => {
     for (let i = papeles.length - 1; i >= 0; i--) {
       const papel = papeles[i]
 
+      // La gravedad hace que el papel caiga cada vez más rápido
       papel.vy += gravedad
       papel.x += papel.vx
       papel.y += papel.vy

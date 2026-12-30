@@ -24,10 +24,13 @@ const { continens } = useP5((p: p5) => {
     p.noStroke()
     p.ellipse(p.width / 2, p.height / 2, r, r)
 
+    // Si el círculo es grande, el fondo pasa de negro a gris
     fondo = r > 100 ? 100 : 0
 
+    // Con el contador en par, el círculo sigue al ratón; en impar, se queda fijo
     if ( contador % 2 === 0 ) {
 
+      // El radio es la distancia entre el centro y el ratón
       r = p.dist(p.width / 2, p.height / 2, p.mouseX, p.mouseY)
 
       p.fill(255, 0, 0)
@@ -47,6 +50,7 @@ const { continens } = useP5((p: p5) => {
   p.mousePressed = () => {
     if (p.mouseX < 0 || p.mouseX > p.width || p.mouseY < 0 || p.mouseY > p.height) return;
 
+    // Cada clic suma uno y cambia entre seguir al ratón o quedarse fijo
     contador++
   }
 

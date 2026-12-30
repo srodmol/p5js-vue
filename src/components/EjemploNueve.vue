@@ -15,6 +15,7 @@ const { continens } = useP5((p: p5) => {
 
   let listaColores: p5.Color[] = []
 
+  // Comprueban si el ratón está encima de cada cuadrado
   const sobreBotonA = () => p.mouseX > 170 && p.mouseX < 230 && p.mouseY > 170 && p.mouseY < 230
   const sobreBotonB = () => p.mouseX > p.width / 2 - lado / 2
                          && p.mouseX < p.width / 2 + lado / 2
@@ -38,6 +39,7 @@ const { continens } = useP5((p: p5) => {
     p.fill(0)
     p.rect(170, 170, 60, 60)
 
+    // El círculo solo se ve con el ratón sobre el cuadrado negro
     if ( sobreBotonA() ) {
       p.fill(listaColores[numColor])
       p.ellipse(x, 60, 80, 80)
@@ -48,6 +50,7 @@ const { continens } = useP5((p: p5) => {
 
     if ( sobreBotonB() ) {
       gris += 3 * sentido
+      // Al llegar casi a blanco o a negro, el gris cambia de sentido
       if (gris > 240 || gris < 10) sentido *= -1
     }
 
@@ -58,6 +61,7 @@ const { continens } = useP5((p: p5) => {
     if (p.mouseX < 0 || p.mouseX > p.width || p.mouseY < 0 || p.mouseY > p.height) return;
 
     if ( sobreBotonA() ) {
+      // Al pulsar, el círculo cambia a un color al azar de la lista
       numColor = p.int(p.random(listaColores.length))
     }
   }
@@ -65,6 +69,7 @@ const { continens } = useP5((p: p5) => {
   p.mouseReleased = () => {
     if (p.mouseX < 0 || p.mouseX > p.width || p.mouseY < 0 || p.mouseY > p.height) return;
 
+    // Al soltar, se mueve el círculo o cambia el tamaño del cuadrado gris
     if ( sobreBotonA() ) {
 
       x = p.random(40, 760)

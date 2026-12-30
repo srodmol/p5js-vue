@@ -6,6 +6,7 @@ import { onMounted } from 'vue';
 
 const { continens } = useP5((p: p5) => {
 
+  // Los espacios hacen la pausa en blanco antes de la última palabra
   const palabras = ['Con', 'este', 'vaivén', 'finaliza', 'el', 'curso', 'de', 'Apps', 'y', 'arte', 'multimedia', '     ', 'Hasta pronto']
 
   let indice = 0
@@ -26,6 +27,7 @@ const { continens } = useP5((p: p5) => {
 
     const palabra = palabras[indice]
     const ancho = p.textWidth(palabra)
+    // Las palabras cortas dejan más espacio libre, por eso van más rápido
     const velocidad = p.map(p.width - ancho, 0, p.width, 0, 12)
 
     if (indice < palabras.length - 1) {
@@ -33,6 +35,7 @@ const { continens } = useP5((p: p5) => {
 
       x += velocidad * sentido
 
+      // Al chocar con un borde, cambia de sentido y sale la siguiente palabra
       if (sentido === 1 && x + ancho >= p.width) {
         indice++
         sentido = -1
@@ -43,6 +46,7 @@ const { continens } = useP5((p: p5) => {
         x = 0
       }
     } else {
+      // La última palabra gira sobre el centro del lienzo
       p.push()
       p.translate(p.width / 2, p.height / 2)
       p.rotate(p.radians(angulo))
@@ -59,6 +63,7 @@ const { continens } = useP5((p: p5) => {
   p.mousePressed = () => {
     if (p.mouseX < 0 || p.mouseX > p.width || p.mouseY < 0 || p.mouseY > p.height) return;
 
+    // El clic pasa a la siguiente palabra; si ya es la última, vuelve a empezar
     if (indice < palabras.length - 1) {
       indice++
       sentido *= -1
